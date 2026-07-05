@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Devanand Maheswaran → Genki</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --ink: #12241f;
+                --paper: #f7efdd;
+                --mist: #efe4c8;
+                --coral: #ff6b47;
+                --teal: #0e6659;
+                --lime: #c6ff5e;
+                --line: rgba(18, 36, 31, 0.14);
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+                background: var(--paper);
+                color: var(--ink);
+                font-family: 'Inter', sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            .wrap {
+                max-width: 920px;
+                margin: 0 auto;
+                padding: 0 28px;
+            }
+
+            header {
+                padding: 22px 0 0;
+                position: sticky;
+                top: 0;
+                background: var(--paper);
+                z-index: 50;
+                border-bottom: 1px solid var(--line);
+            }
+            .headrow {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-bottom: 16px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .brand {
+                font-family: 'Space Grotesk', sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .brand .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--coral);
+                display: inline-block;
+            }
+            .brand .arrow {
+                color: var(--teal);
+                font-weight: 500;
+            }
+
+            .toggle {
+                display: flex;
+                background: var(--mist);
+                border-radius: 999px;
+                padding: 4px;
+                gap: 4px;
+                border: 1px solid var(--line);
+            }
+            .toggle button {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 12.5px;
+                font-weight: 500;
+                border: none;
+                background: transparent;
+                color: var(--ink);
+                padding: 9px 16px;
+                border-radius: 999px;
+                cursor: pointer;
+                opacity: 0.55;
+                transition: all 0.25s ease;
+                white-space: nowrap;
+            }
+            .toggle button.active {
+                background: var(--ink);
+                color: var(--paper);
+                opacity: 1;
+            }
+
+            .hero {
+                padding: 56px 20px 36px;
+            }
+            .eyebrow {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                color: var(--teal);
+                font-weight: 600;
+                margin-bottom: 18px;
+            }
+            h1 {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: clamp(30px, 4.8vw, 48px);
+                line-height: 1.1;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                margin: 0 0 18px;
+            }
+            h1 em {
+                font-family: 'Instrument Serif', serif;
+                font-style: italic;
+                font-weight: 400;
+                color: var(--coral);
+            }
+            .sub {
+                font-size: 16.5px;
+                line-height: 1.6;
+                color: rgba(18, 36, 31, 0.75);
+                max-width: 560px;
+                margin: 0;
+            }
+
+            section.mode {
+                padding: 8px 0 60px;
+            }
+            .hidden {
+                display: none !important;
+            }
+            .mode-intro {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 13px;
+                color: var(--teal);
+                margin-bottom: 24px;
+                padding-bottom: 14px;
+                border-bottom: 1px dashed var(--line);
+            }
+
+            .scrubber-panel {
+                background: var(--ink);
+                color: var(--paper);
+                border-radius: 18px;
+                padding: 28px 28px 24px;
+                margin-bottom: 36px;
+            }
+            .scrubber-label {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 12px;
+                color: rgba(247, 239, 221, 0.55);
+                margin-bottom: 14px;
+            }
+            .scrubber-label b {
+                color: var(--lime);
+                font-weight: 600;
+            }
+            input[type='range'] {
+                -webkit-appearance: none;
+                width: 100%;
+                height: 4px;
+                border-radius: 4px;
+                background: rgba(247, 239, 221, 0.25);
+                outline: none;
+                margin: 6px 0 22px;
+                cursor: pointer;
+            }
+            input[type='range']::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: var(--coral);
+                cursor: pointer;
+                border: 3px solid var(--ink);
+                box-shadow: 0 0 0 2px var(--coral);
+            }
+            input[type='range']::-moz-range-thumb {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: var(--coral);
+                cursor: pointer;
+                border: 3px solid var(--ink);
+                box-shadow: 0 0 0 2px var(--coral);
+            }
+            .state-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                gap: 14px;
+            }
+            .state-card {
+                background: rgba(247, 239, 221, 0.06);
+                border: 1px solid rgba(247, 239, 221, 0.14);
+                border-radius: 10px;
+                padding: 12px 14px;
+                opacity: 0.25;
+                transform: translateY(4px);
+                transition: all 0.4s ease;
+            }
+            .state-card.on {
+                opacity: 1;
+                transform: translateY(0);
+                background: rgba(198, 255, 94, 0.08);
+                border-color: rgba(198, 255, 94, 0.35);
+            }
+            .state-num {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 22px;
+                font-weight: 700;
+                color: var(--lime);
+            }
+            .state-card:not(.on) .state-num {
+                color: rgba(247, 239, 221, 0.4);
+            }
+            .state-lbl {
+                font-size: 11px;
+                color: rgba(247, 239, 221, 0.65);
+                margin-top: 2px;
+                line-height: 1.3;
+            }
+
+            .badges {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 16px;
+            }
+            .badge {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 11px;
+                padding: 5px 10px;
+                border-radius: 999px;
+                border: 1px solid rgba(247, 239, 221, 0.2);
+                color: rgba(247, 239, 221, 0.35);
+                transition: all 0.3s ease;
+            }
+            .badge.on {
+                color: var(--ink);
+                background: var(--lime);
+                border-color: var(--lime);
+                font-weight: 600;
+            }
+
+            .log {
+                position: relative;
+                padding-left: 26px;
+            }
+            .log::before {
+                content: '';
+                position: absolute;
+                left: 8px;
+                top: 6px;
+                bottom: 6px;
+                width: 2px;
+                background: var(--line);
+            }
+            .event {
+                position: relative;
+                padding-bottom: 26px;
+                opacity: 0.35;
+                transition: opacity 0.35s ease;
+            }
+            .event.on {
+                opacity: 1;
+            }
+            .event::before {
+                content: '';
+                position: absolute;
+                left: -26px;
+                width: 13px;
+                height: 13px;
+                border-radius: 50%;
+                background: var(--paper);
+                border: 2px solid var(--line);
+                transition: all 0.3s ease;
+            }
+            .event.on::before {
+                background: var(--coral);
+                border-color: var(--coral);
+            }
+            .event-meta {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 11.5px;
+                color: var(--teal);
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                margin-bottom: 4px;
+            }
+            .event h3 {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 18px;
+                margin: 0 0 6px;
+                font-weight: 600;
+            }
+            .event p {
+                margin: 0;
+                font-size: 14.5px;
+                line-height: 1.55;
+                color: rgba(18, 36, 31, 0.78);
+                max-width: 600px;
+            }
+
+            .chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 28px;
+            }
+            .chip {
+                font-family: 'Inter', sans-serif;
+                font-size: 13.5px;
+                font-weight: 500;
+                padding: 10px 16px;
+                border-radius: 10px;
+                background: var(--mist);
+                border: 1px solid var(--line);
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .chip:hover {
+                border-color: var(--teal);
+                background: #e6dcc0;
+            }
+            .chip.active {
+                background: var(--ink);
+                color: var(--paper);
+                border-color: var(--ink);
+            }
+
+            .query-box {
+                background: var(--ink);
+                border-radius: 14px;
+                padding: 22px 24px;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 13.5px;
+                color: rgba(247, 239, 221, 0.9);
+                line-height: 1.7;
+                min-height: 96px;
+            }
+            .query-box .s {
+                color: var(--lime);
+            }
+            .response {
+                background: var(--paper);
+                border: 1px solid var(--line);
+                border-top: none;
+                border-radius: 0 0 14px 14px;
+                padding: 22px 24px;
+                margin-top: -8px;
+            }
+            .response .tag {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 11px;
+                color: var(--coral);
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                margin-bottom: 8px;
+                font-weight: 600;
+            }
+            .response p {
+                margin: 0;
+                font-size: 15px;
+                line-height: 1.65;
+                color: var(--ink);
+            }
+            .response .impact {
+                display: inline-block;
+                margin-top: 12px;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 12px;
+                background: var(--lime);
+                color: var(--ink);
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-weight: 600;
+            }
+            .query-wrap {
+                display: none;
+            }
+            .query-wrap.on {
+                display: block;
+                animation: rise 0.35s ease;
+            }
+            @keyframes rise {
+                from {
+                    opacity: 0;
+                    transform: translateY(6px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .empty-state {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 13px;
+                color: rgba(18, 36, 31, 0.4);
+                padding: 30px 0;
+            }
+
+            footer {
+                background: var(--teal);
+                color: var(--paper);
+                padding: 54px 0 40px;
+                margin-top: 20px;
+            }
+            footer .wrap {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 36px;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+            footer h2 {
+                font-family: 'Space Grotesk', sans-serif;
+                font-size: 24px;
+                margin: 0 0 12px;
+                max-width: 420px;
+                line-height: 1.25;
+            }
+            footer p {
+                font-size: 14.5px;
+                line-height: 1.6;
+                color: rgba(247, 239, 221, 0.8);
+                max-width: 420px;
+                margin: 0;
+            }
+            .contact {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 13px;
+            }
+            .contact a {
+                color: var(--lime);
+                text-decoration: none;
+            }
+            .contact div {
+                margin-bottom: 8px;
+                color: rgba(247, 239, 221, 0.85);
+            }
+            .fineprint {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 11px;
+                color: rgba(247, 239, 221, 0.4);
+                margin-top: 34px;
+                padding-top: 18px;
+                border-top: 1px solid rgba(247, 239, 221, 0.15);
+            }
+
+            @media (max-width: 600px) {
+                .hero {
+                    padding: 44px 0 28px;
+                }
+                footer .wrap {
+                    flex-direction: column;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="wrap headrow">
+                <div class="brand">
+                    <span class="dot"></span>Devanand Maheswaran
+                    <span class="arrow">→</span> Genki
+                </div>
+                <div class="toggle">
+                    <button id="btn-log" class="active">⚡ event log</button>
+                    <button id="btn-query">◈ query playground</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap hero" id="hero">
+            <div class="eyebrow">Application · Mid-Level Backend Developer</div>
+            <h1 id="hero-h1">
+                14+ years teaching distributed systems to behave
+                <em>(mixed success)</em>.
+            </h1>
+            <p class="sub" id="hero-sub">
+                Two ways to snoop on my career: replay it like a Kafka log, or
+                grill it like a GraphQL query.
+            </p>
+        </div>
+
+        <section class="mode" id="mode-log">
+            <div class="wrap">
+                <div class="mode-intro">
+                    // this is how your framework thinks. so is my career.
+                </div>
+                <div class="scrubber-panel">
+                    <div class="scrubber-label">
+                        <span>REPLAY POSITION</span
+                        ><span
+                            ><b id="scrub-year">2011</b> — drag to rebuild
+                            current state</span
+                        >
+                    </div>
+                    <input
+                        type="range"
+                        id="scrubber"
+                        min="0"
+                        max="7"
+                        step="1"
+                        value="0"
+                    />
+                    <div class="state-grid" id="state-grid"></div>
+                    <div class="badges" id="badge-row"></div>
+                </div>
+                <div class="log" id="log"></div>
+            </div>
+        </section>
+
+        <section class="mode hidden" id="mode-query">
+            <div class="wrap">
+                <div class="mode-intro">
+                    // no syntax to learn — pick a question, get a real answer.
+                </div>
+                <div class="chips" id="chips"></div>
+                <div class="query-wrap" id="query-wrap">
+                    <div class="query-box" id="query-box"></div>
+                    <div class="response" id="response"></div>
+                </div>
+                <div class="empty-state" id="empty-state">
+                    Pick a question above to run it →
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="wrap">
+                <div>
+                    <h2>Why Genki, specifically</h2>
+                    <p>
+                        You're hiring a second backend developer into a small,
+                        fast team on an undocumented event-sourced system —
+                        that's almost exactly how I joined Inspirock as employee
+                        #2 in engineering, and it scaled to 2M+ users from
+                        there. I'd rather ramp up by reading real code and
+                        asking good questions than wait for docs that don't
+                        exist yet. And I already use Claude Code daily, not as a
+                        novelty — it's how I ship.
+                    </p>
+                </div>
+                <div class="contact">
+                    <div>
+                        📍 Bottrop, Germany — EU Blue Card, no sponsorship
+                        needed
+                    </div>
+                    <div>📞 (+49) 15110072551</div>
+                    <div>
+                        ✉️
+                        <a href="mailto:anand.dev.1985@gmail.com"
+                            >anand.dev.1985@gmail.com</a
+                        >
+                    </div>
+                </div>
+            </div>
+            <div class="wrap fineprint">
+                vibe-coded with Claude Code, as requested. full traditional
+                résumé attached separately.
+            </div>
+        </footer>
+
+        <script>
+            const events = [
+                {
+                    year: '2011',
+                    tag: 'Career Started',
+                    title: 'Enterprise backend systems',
+                    text: 'Built high-throughput APIs and OAuth2 integrations for financial systems — where reliability and correctness were not optional.',
+                    stats: { yrs: 1 },
+                    badges: ['java'],
+                },
+                {
+                    year: '2016',
+                    tag: 'Joined As Second Engineer',
+                    title: 'Inspirock — employee #2 in engineering',
+                    text: "Helped shape the platform's technical roadmap from day two. Grew it to 2M+ users.",
+                    stats: { yrs: 6, users: '2M+' },
+                    badges: ['java', 'node'],
+                },
+                {
+                    year: '2019',
+                    tag: 'Migrated Architecture',
+                    title: 'Stateful → Redis-backed distributed sessions',
+                    text: "Led the move off stateful sessions, cutting infra cost and aligning with the acquirer's platform standards.",
+                    stats: {},
+                    badges: ['redis'],
+                },
+                {
+                    year: '2021',
+                    tag: 'Modernized Stack',
+                    title: 'Java/Spring MVC → Kotlin/Spring Boot',
+                    text: 'Defined and led the migration strategy across the aggregation and data-access modules.',
+                    stats: {},
+                    badges: ['kotlin'],
+                },
+                {
+                    year: '2023',
+                    tag: 'Owned Event Driven Platform',
+                    title: 'Kafka platform across 90+ systems (Wayfair)',
+                    text: 'Owned and evolved an event-driven integration platform — +45% data freshness, −35% processing latency.',
+                    stats: { yrs: 9, systems: '90+' },
+                    badges: ['kafka'],
+                },
+                {
+                    year: '2024',
+                    tag: 'Built AI Assisted Tooling',
+                    title: 'Self-driven → team-wide AI initiative',
+                    text: 'Started an AI-assisted dependency & vulnerability analysis project on my own time. It got adopted into the Appian monolith.',
+                    stats: {},
+                    badges: ['ai'],
+                },
+                {
+                    year: '2025',
+                    tag: 'Stabilized IAM Platform',
+                    title: 'Modularized a business-critical IAM platform',
+                    text: 'Led modularization cutting production incidents 30%, owned MFA delivery end-to-end, mentored the new IAM team.',
+                    stats: { yrs: 14, incidents: '−30%' },
+                    badges: ['leadership'],
+                },
+                {
+                    year: '2026',
+                    tag: 'Applied To Genki',
+                    title: 'Here — ready to be second dev again',
+                    text: 'Looking for the same shape of problem that worked before: small team, real ambiguity, an event-sourced core worth getting right.',
+                    stats: {},
+                    badges: ['genki'],
+                },
+            ];
+
+            const statDefs = [
+                {
+                    key: 'yrs',
+                    label: 'years shaping backend systems',
+                    fmt: (v) => v,
+                },
+                {
+                    key: 'systems',
+                    label: 'systems integrated in one platform',
+                    fmt: (v) => v,
+                },
+                {
+                    key: 'users',
+                    label: 'users on a platform I helped scale',
+                    fmt: (v) => v,
+                },
+                {
+                    key: 'incidents',
+                    label: 'production incidents, after modularization',
+                    fmt: (v) => v,
+                },
+            ];
+
+            const badgeDefs = {
+                java: 'Java/Spring',
+                node: 'Node.js',
+                redis: 'Redis',
+                kotlin: 'Kotlin',
+                kafka: 'Kafka / event-driven',
+                ai: 'AI-agentic tooling',
+                leadership: 'Tech leadership',
+                genki: 'Genki 🌱',
+            };
+
+            const logEl = document.getElementById('log');
+            events.forEach((e) => {
+                const div = document.createElement('div');
+                div.className = 'event';
+                div.innerHTML = `<div class="event-meta">${e.year} · ${e.tag}</div><h3>${e.title}</h3><p>${e.text}</p>`;
+                logEl.appendChild(div);
+            });
+
+            const stateGrid = document.getElementById('state-grid');
+            statDefs.forEach((s) => {
+                const div = document.createElement('div');
+                div.className = 'state-card';
+                div.id = 'stat-' + s.key;
+                div.innerHTML = `<div class="state-num">—</div><div class="state-lbl">${s.label}</div>`;
+                stateGrid.appendChild(div);
+            });
+
+            const badgeRow = document.getElementById('badge-row');
+            Object.entries(badgeDefs).forEach(([key, label]) => {
+                const span = document.createElement('span');
+                span.className = 'badge';
+                span.id = 'badge-' + key;
+                span.textContent = label;
+                badgeRow.appendChild(span);
+            });
+
+            const scrubber = document.getElementById('scrubber');
+            const scrubYear = document.getElementById('scrub-year');
+            const eventEls = [...logEl.children];
+
+            function renderState(idx) {
+                scrubYear.textContent = events[idx].year;
+                const accStats = {};
+                const accBadges = new Set();
+                for (let i = 0; i <= idx; i++) {
+                    Object.entries(events[i].stats).forEach(
+                        ([k, v]) => (accStats[k] = v),
+                    );
+                    events[i].badges.forEach((b) => accBadges.add(b));
+                }
+                statDefs.forEach((s) => {
+                    const el = document.getElementById('stat-' + s.key);
+                    if (accStats[s.key] !== undefined) {
+                        el.classList.add('on');
+                        el.querySelector('.state-num').textContent = s.fmt(
+                            accStats[s.key],
+                        );
+                    } else {
+                        el.classList.remove('on');
+                        el.querySelector('.state-num').textContent = '—';
+                    }
+                });
+                Object.keys(badgeDefs).forEach((k) => {
+                    document
+                        .getElementById('badge-' + k)
+                        .classList.toggle('on', accBadges.has(k));
+                });
+                eventEls.forEach((el, i) =>
+                    el.classList.toggle('on', i <= idx),
+                );
+            }
+            scrubber.addEventListener('input', () =>
+                renderState(parseInt(scrubber.value)),
+            );
+            renderState(0);
+
+            const queries = [
+                {
+                    label: 'Event-driven experience',
+                    query: [
+                        '{ experience(topic: <span class="s">"event_driven"</span>) {',
+                        '&nbsp;&nbsp;summary',
+                        '&nbsp;&nbsp;impact',
+                        '} }',
+                    ],
+                    answer: 'Owned a Kafka-based integration platform connecting 90+ enterprise systems at Wayfair, plus an Airflow pipeline moving data from 400+ BigQuery tables into planning systems. Comfortable being the person who owns the event backbone, not just a consumer of it.',
+                    impact: '+45% data freshness · −35% latency',
+                },
+                {
+                    label: 'Kotlin & modernization',
+                    query: [
+                        '{ experience(topic: <span class="s">"kotlin"</span>) {',
+                        '&nbsp;&nbsp;summary',
+                        '} }',
+                    ],
+                    answer: 'Led two separate Java → Kotlin/Spring Boot modernizations, in each case defining the migration strategy myself — first at Inspirock across aggregation and data-access modules, then enabling independent Kotlin migrations at Appian.',
+                    impact: null,
+                },
+                {
+                    label: 'AI-agentic tools',
+                    query: [
+                        '{ experience(topic: <span class="s">"ai_tooling"</span>) {',
+                        '&nbsp;&nbsp;summary',
+                        '&nbsp;&nbsp;adoption',
+                        '} }',
+                    ],
+                    answer: 'I use Claude Code daily as part of how I ship, not as a side experiment. At Appian I started an AI-assisted dependency and vulnerability detection tool on my own initiative — it grew from a personal project into something the whole team adopted into the core monolith.',
+                    impact: 'self-initiated → team-wide adoption',
+                },
+                {
+                    label: 'Ramping up on complex domains',
+                    query: [
+                        '{ experience(topic: <span class="s">"ambiguity"</span>) {',
+                        '&nbsp;&nbsp;summary',
+                        '} }',
+                    ],
+                    answer: "At Wayfair I inherited five business-critical microservices inside a platform touching 90+ integrated systems, with no runway — feature delivery and incident response started immediately. At Appian I stabilized a business-critical identity platform I hadn't built, resolving long-standing customer issues from week one.",
+                    impact: null,
+                },
+                {
+                    label: 'Joining as the second engineer',
+                    query: [
+                        '{ experience(topic: <span class="s">"early_stage"</span>) {',
+                        '&nbsp;&nbsp;summary',
+                        '} }',
+                    ],
+                    answer: "I've done this exact shape of role before: I joined Inspirock as the second engineer, with no playbook, and helped shape the technical roadmap that took it to 2M+ users. Small team, real ambiguity, high ownership — it's where I've done my best work.",
+                    impact: null,
+                },
+                {
+                    label: 'Why Genki',
+                    query: [
+                        '{ candidate(id: <span class="s">"devanand"</span>) {',
+                        '&nbsp;&nbsp;whyThisRole',
+                        '} }',
+                    ],
+                    answer: "A product that actually helps people stay healthy while they're far from home, built on an event-sourced core that's still being shaped - that's the combination of meaningful and unfinished I look for. I'd rather help build the second half of an undocumented system than maintain the tenth version of a mature one.",
+                    impact: null,
+                },
+            ];
+
+            const chipsEl = document.getElementById('chips');
+            const queryWrap = document.getElementById('query-wrap');
+            const queryBox = document.getElementById('query-box');
+            const responseEl = document.getElementById('response');
+            const emptyState = document.getElementById('empty-state');
+
+            queries.forEach((q, i) => {
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+                chip.textContent = q.label;
+                chip.dataset.i = i;
+                chip.addEventListener('click', () => runQuery(i));
+                chipsEl.appendChild(chip);
+            });
+
+            function runQuery(i) {
+                const q = queries[i];
+                [...chipsEl.children].forEach((c, idx) =>
+                    c.classList.toggle('active', idx === i),
+                );
+                queryBox.innerHTML = q.query.join('<br>');
+                responseEl.innerHTML =
+                    `<div class="tag">response</div><p>${q.answer}</p>` +
+                    (q.impact ? `<div class="impact">${q.impact}</div>` : '');
+                queryWrap.classList.add('on');
+                emptyState.style.display = 'none';
+            }
+
+            const btnLog = document.getElementById('btn-log');
+            const btnQuery = document.getElementById('btn-query');
+            const modeLog = document.getElementById('mode-log');
+            const modeQuery = document.getElementById('mode-query');
+            const heroH1 = document.getElementById('hero-h1');
+            const heroSub = document.getElementById('hero-sub');
+
+            const heroCopy = {
+                log: {
+                    h1: '14 years teaching distributed<br>systems to behave <em>(mixed success)</em>.',
+                    sub: 'Two ways to snoop on my career: replay it like a Kafka log, or grill it like a GraphQL query.',
+                },
+                query: {
+                    h1: 'Query my career <em>like an API.</em>',
+                    sub: "You run GraphQL, so no reason my resume shouldn't. Pick a question below — no syntax to write, just click.",
+                },
+            };
+
+            btnLog.addEventListener('click', () => {
+                btnLog.classList.add('active');
+                btnQuery.classList.remove('active');
+                modeLog.classList.remove('hidden');
+                modeQuery.classList.add('hidden');
+                heroH1.innerHTML = heroCopy.log.h1;
+                heroSub.innerHTML = heroCopy.log.sub;
+            });
+            btnQuery.addEventListener('click', () => {
+                btnQuery.classList.add('active');
+                btnLog.classList.remove('active');
+                modeQuery.classList.remove('hidden');
+                modeLog.classList.add('hidden');
+                heroH1.innerHTML = heroCopy.query.h1;
+                heroSub.innerHTML = heroCopy.query.sub;
+            });
+        </script>
+    </body>
+</html>
