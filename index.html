@@ -244,6 +244,8 @@
                 border: 1px solid rgba(247, 239, 221, 0.2);
                 color: rgba(247, 239, 221, 0.35);
                 transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
             }
             .badge.on {
                 color: var(--ink);
@@ -433,8 +435,8 @@
                 font-size: 14.5px;
                 line-height: 1.6;
                 color: rgba(247, 239, 221, 0.8);
-                max-width: 420px;
                 margin: 0;
+                text-align: justify;
             }
             .contact {
                 font-family: 'JetBrains Mono', monospace;
@@ -502,8 +504,10 @@
                     <div class="scrubber-label">
                         <span>REPLAY POSITION</span
                         ><span
-                            ><b id="scrub-year">2011</b> — drag to rebuild
-                            current state</span
+                            ><b id="scrub-year">2011</b> ·
+                            <span id="scrub-quip"
+                                >OAuthing my way through enterprise Java</span
+                            ></span
                         >
                     </div>
                     <input
@@ -524,7 +528,7 @@
         <section class="mode hidden" id="mode-query">
             <div class="wrap">
                 <div class="mode-intro">
-                    // no syntax to learn — pick a question, get a real answer.
+                    // no syntax to learn: pick a question, get a real answer.
                 </div>
                 <div class="chips" id="chips"></div>
                 <div class="query-wrap" id="query-wrap">
@@ -542,20 +546,23 @@
                 <div>
                     <h2>Why Genki, specifically</h2>
                     <p>
-                        You're hiring a second backend developer into a small,
-                        fast team on an undocumented event-sourced system —
-                        that's almost exactly how I joined Inspirock as employee
-                        #2 in engineering, and it scaled to 2M+ users from
-                        there. I'd rather ramp up by reading real code and
-                        asking good questions than wait for docs that don't
-                        exist yet. And I already use Claude Code daily, not as a
-                        novelty — it's how I ship.
+                        What draws me to Genki is the shape of the problem: a
+                        backend that's still being defined, on a small team
+                        where my decisions will actually matter. I've spent my
+                        career doing exactly that kind of work, modularizing
+                        Appian's IAM platform, owning Wayfair's event-driven
+                        integration layer connecting 90+ systems, leading
+                        architecture decisions at Inspirock from its early days.
+                        I learn fastest by digging into real code and asking
+                        good questions, not by waiting for a handbook. And
+                        Claude Code isn't a novelty for me; it's part of how I
+                        ship, every day
                     </p>
                 </div>
                 <div class="contact">
                     <div>
-                        📍 Bottrop, Germany — EU Blue Card, no sponsorship
-                        needed
+                        📍 Bottrop, Germany (EU Blue Card, no sponsorship
+                        needed)
                     </div>
                     <div>📞 (+49) 15110072551</div>
                     <div>
@@ -567,8 +574,8 @@
                 </div>
             </div>
             <div class="wrap fineprint">
-                vibe-coded with Claude Code, as requested. full traditional
-                résumé attached separately.
+                built with Claude Code because I wanted to show my work, not
+                just describe it. traditional résumé attached separately
             </div>
         </footer>
 
@@ -578,17 +585,19 @@
                     year: '2011',
                     tag: 'Career Started',
                     title: 'Enterprise backend systems',
-                    text: 'Built high-throughput APIs and OAuth2 integrations for financial systems — where reliability and correctness were not optional.',
+                    text: 'Built high-throughput APIs and OAuth2 integrations for financial systems, where reliability and correctness were not optional.',
                     stats: { yrs: 1 },
                     badges: ['java'],
+                    quip: 'OAuthing my way through enterprise Java',
                 },
                 {
                     year: '2016',
                     tag: 'Joined As Second Engineer',
-                    title: 'Inspirock — employee #2 in engineering',
+                    title: 'Inspirock, employee #2 in engineering',
                     text: "Helped shape the platform's technical roadmap from day two. Grew it to 2M+ users.",
                     stats: { yrs: 6, users: '2M+' },
-                    badges: ['java', 'node'],
+                    badges: ['java'],
+                    quip: 'hired as employee #2, immediately regretted nothing',
                 },
                 {
                     year: '2019',
@@ -597,6 +606,7 @@
                     text: "Led the move off stateful sessions, cutting infra cost and aligning with the acquirer's platform standards.",
                     stats: {},
                     badges: ['redis'],
+                    quip: 'made sessions stateless, my anxiety less so',
                 },
                 {
                     year: '2021',
@@ -605,14 +615,16 @@
                     text: 'Defined and led the migration strategy across the aggregation and data-access modules.',
                     stats: {},
                     badges: ['kotlin'],
+                    quip: 'learned Kotlin so nobody has to explain semicolons',
                 },
                 {
                     year: '2023',
                     tag: 'Owned Event Driven Platform',
                     title: 'Kafka platform across 90+ systems (Wayfair)',
-                    text: 'Owned and evolved an event-driven integration platform — +45% data freshness, −35% processing latency.',
+                    text: 'Owned and evolved an event-driven integration platform, delivering +45% data freshness and −35% processing latency.',
                     stats: { yrs: 9, systems: '90+' },
                     badges: ['kafka'],
+                    quip: 'taught 90+ systems to gossip about each other nicely',
                 },
                 {
                     year: '2024',
@@ -621,6 +633,7 @@
                     text: 'Started an AI-assisted dependency & vulnerability analysis project on my own time. It got adopted into the Appian monolith.',
                     stats: {},
                     badges: ['ai'],
+                    quip: 'asked an AI to find bugs, it actually did',
                 },
                 {
                     year: '2025',
@@ -629,14 +642,16 @@
                     text: 'Led modularization cutting production incidents 30%, owned MFA delivery end-to-end, mentored the new IAM team.',
                     stats: { yrs: 14, incidents: '−30%' },
                     badges: ['leadership'],
+                    quip: 'split one monolith into slightly fewer problems',
                 },
                 {
                     year: '2026',
                     tag: 'Applied To Genki',
-                    title: 'Here — ready to be second dev again',
+                    title: 'Here, ready to be second dev again',
                     text: 'Looking for the same shape of problem that worked before: small team, real ambiguity, an event-sourced core worth getting right.',
                     stats: {},
                     badges: ['genki'],
+                    quip: 'applying to Genki, powered by actual genki',
                 },
             ];
 
@@ -665,7 +680,6 @@
 
             const badgeDefs = {
                 java: 'Java/Spring',
-                node: 'Node.js',
                 redis: 'Redis',
                 kotlin: 'Kotlin',
                 kafka: 'Kafka / event-driven',
@@ -702,10 +716,12 @@
 
             const scrubber = document.getElementById('scrubber');
             const scrubYear = document.getElementById('scrub-year');
+            const scrubQuip = document.getElementById('scrub-quip');
             const eventEls = [...logEl.children];
 
             function renderState(idx) {
                 scrubYear.textContent = events[idx].year;
+                scrubQuip.textContent = events[idx].quip;
                 const accStats = {};
                 const accBadges = new Set();
                 for (let i = 0; i <= idx; i++) {
@@ -759,7 +775,7 @@
                         '&nbsp;&nbsp;summary',
                         '} }',
                     ],
-                    answer: 'Led two separate Java → Kotlin/Spring Boot modernizations, in each case defining the migration strategy myself — first at Inspirock across aggregation and data-access modules, then enabling independent Kotlin migrations at Appian.',
+                    answer: 'Led two separate Java → Kotlin/Spring Boot modernizations, in each case defining the migration strategy myself: first at Inspirock across aggregation and data-access modules, then enabling independent Kotlin migrations at Appian.',
                     impact: null,
                 },
                 {
@@ -770,7 +786,7 @@
                         '&nbsp;&nbsp;adoption',
                         '} }',
                     ],
-                    answer: 'I use Claude Code daily as part of how I ship, not as a side experiment. At Appian I started an AI-assisted dependency and vulnerability detection tool on my own initiative — it grew from a personal project into something the whole team adopted into the core monolith.',
+                    answer: 'I use Claude Code daily as part of how I ship, not as a side experiment. At Appian I started an AI-assisted dependency and vulnerability detection tool on my own initiative. It grew from a personal project into something the whole team adopted into the core monolith.',
                     impact: 'self-initiated → team-wide adoption',
                 },
                 {
@@ -780,7 +796,7 @@
                         '&nbsp;&nbsp;summary',
                         '} }',
                     ],
-                    answer: "At Wayfair I inherited five business-critical microservices inside a platform touching 90+ integrated systems, with no runway — feature delivery and incident response started immediately. At Appian I stabilized a business-critical identity platform I hadn't built, resolving long-standing customer issues from week one.",
+                    answer: "At Wayfair I inherited five business-critical microservices inside a platform touching 90+ integrated systems, with no runway; feature delivery and incident response started immediately. At Appian I stabilized a business-critical identity platform I hadn't built, resolving long-standing customer issues from week one.",
                     impact: null,
                 },
                 {
@@ -790,7 +806,7 @@
                         '&nbsp;&nbsp;summary',
                         '} }',
                     ],
-                    answer: "I've done this exact shape of role before: I joined Inspirock as the second engineer, with no playbook, and helped shape the technical roadmap that took it to 2M+ users. Small team, real ambiguity, high ownership — it's where I've done my best work.",
+                    answer: "I've done this exact shape of role before: I joined Inspirock as the second engineer, with no playbook, and helped shape the technical roadmap that took it to 2M+ users. Small team, real ambiguity, high ownership. It's where I've done my best work.",
                     impact: null,
                 },
                 {
@@ -847,7 +863,7 @@
                 },
                 query: {
                     h1: 'Query my career <em>like an API.</em>',
-                    sub: "You run GraphQL, so no reason my resume shouldn't. Pick a question below — no syntax to write, just click.",
+                    sub: "You run GraphQL, so no reason my resume shouldn't. Pick a question below: no syntax to write, just click.",
                 },
             };
 
